@@ -12,6 +12,7 @@ abstract class VolumeTileBase(
     private val target: Class<out Activity>,
     private val iconRes: Int,
     private val mutedIconRes: Int,
+    private val showSubtitle: Boolean = true,
 ) : TileService() {
 
     override fun onStartListening() {
@@ -32,7 +33,7 @@ abstract class VolumeTileBase(
         val percent = if (max > 0) current * 100 / max else 0
 
         tile.label = getString(labelRes)
-        tile.subtitle = "$percent%"
+        tile.subtitle = if (showSubtitle) "$percent%" else null
         tile.state = if (current > 0) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
         tile.icon = Icon.createWithResource(this, if (current > 0) iconRes else mutedIconRes)
         tile.updateTile()
