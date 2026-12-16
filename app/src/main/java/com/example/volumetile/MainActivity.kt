@@ -8,7 +8,7 @@ import android.provider.Settings
 import android.view.View
 import android.widget.Toast
 
-/** Launcher screen: setup steps, a test button, and the optional Do Not Disturb access shortcut. */
+/** Launcher screen: setup steps, two test buttons, and the optional Do Not Disturb access shortcut. */
 class MainActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -17,6 +17,10 @@ class MainActivity : Activity() {
 
         findViewById<View>(R.id.open_panel).setOnClickListener {
             startActivity(Intent(this, VolumePanelActivity::class.java))
+        }
+
+        findViewById<View>(R.id.open_system_panel).setOnClickListener {
+            showSystemVolumePanel(this)
         }
 
         findViewById<View>(R.id.dnd_access).setOnClickListener {

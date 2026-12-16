@@ -46,13 +46,7 @@ class VolumePanelActivity : Activity() {
         audio = getSystemService(AudioManager::class.java)
 
         findViewById<View>(R.id.root).setOnClickListener { finish() }
-        findViewById<View>(R.id.system_panel).setOnClickListener {
-            audio.adjustStreamVolume(
-                AudioManager.STREAM_MUSIC,
-                AudioManager.ADJUST_SAME,
-                AudioManager.FLAG_SHOW_UI,
-            )
-        }
+        findViewById<View>(R.id.system_panel).setOnClickListener { showSystemVolumePanel(this) }
 
         val container = findViewById<LinearLayout>(R.id.rows)
         val inflater = LayoutInflater.from(this)

@@ -28,11 +28,31 @@
             android:taskAffinity=""
             android:theme="@style/Theme.VolumePanel" />
 
+        <!-- Invisible: lets the System volume tile close the shade, then shows the system panel. -->
+        <activity
+            android:name=".SystemVolumePanelActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.NoDisplay" />
+
         <service
             android:name=".VolumeTileService"
             android:exported="true"
-            android:icon="@drawable/ic_volume"
+            android:icon="@drawable/ic_tune"
             android:label="@string/tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
+            android:name=".SystemVolumeTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_volume"
+            android:label="@string/tile_system_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE" />
