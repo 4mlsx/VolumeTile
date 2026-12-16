@@ -34,3 +34,14 @@ jobs:
         with:
           name: VolumeTile-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk VolumeTile-debug.apk
+          TAG="build-${{ github.run_number }}"
+          gh release create "$TAG" VolumeTile-debug.apk \
+            --title "Volume Tile (build ${{ github.run_number }})" \
+            --notes "Quick Settings volume tile for phones with broken volume buttons. Tap the Volume tile and a panel with sliders opens (Media, Ring, Notifications, Alarm, Call). Debug-signed APK for personal use. Install, open the app once, then add the Volume tile from the Quick Settings edit screen."
