@@ -28,14 +28,6 @@
             android:taskAffinity=""
             android:theme="@style/Theme.VolumePanel" />
 
-        <!-- Invisible: lets the System volume tile close the shade, then shows the system panel. -->
-        <activity
-            android:name=".SystemVolumePanelActivity"
-            android:exported="false"
-            android:excludeFromRecents="true"
-            android:noHistory="true"
-            android:taskAffinity=""
-            android:theme="@android:style/Theme.NoDisplay" />
 
         <service
             android:name=".VolumeTileService"

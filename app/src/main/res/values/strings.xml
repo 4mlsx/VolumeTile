@@ -17,4 +17,5 @@
     <string name="open_panel">Open volume sliders</string>
     <string name="open_system_panel">Show system volume panel</string>
     <string name="dnd_access">Allow Do Not Disturb access (optional)</string>
+    <string name="tile_error">Could not open the volume controls</string>
 </resources>
