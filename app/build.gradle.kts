@@ -11,16 +11,16 @@ android {
         applicationId = "com.example.volumetile"
         minSdk = 29
         targetSdk = 34
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     signingConfigs {
         getByName("debug") {
             storeFile = file("volumetile.keystore")
-            storePassword = "volumetile"
+            storePassword = System.getenv("KEYSTORE_PASSWORD") ?: "volumetile"
             keyAlias = "volumetile"
-            keyPassword = "volumetile"
+            keyPassword = System.getenv("KEY_PASSWORD") ?: "volumetile"
         }
     }
 
