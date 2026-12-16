@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Volume Tile</string>
+    <string name="tile_label">Volume</string>
+    <string name="panel_title">Volume</string>
+    <string name="stream_media">Media</string>
+    <string name="stream_ring">Ring</string>
+    <string name="stream_notification">Notifications</string>
+    <string name="stream_alarm">Alarm</string>
+    <string name="stream_call">Call</string>
+    <string name="system_panel">Open system volume panel</string>
+    <string name="dnd_needed">Android needs Do Not Disturb access to leave silent mode. Allow it from the Volume Tile app.</string>
+    <string name="dnd_unavailable">Could not open the Do Not Disturb access screen.</string>
+    <string name="main_intro">Adds a Volume tile to Quick Settings. Tap it to get volume sliders, no hardware buttons needed.</string>
+    <string name="main_steps">1. Swipe down to open Quick Settings.\n2. Tap the edit (pencil) icon.\n3. Drag the Volume tile into your active tiles.\n4. Tap the tile any time to open the sliders.</string>
+    <string name="open_panel">Open volume panel</string>
+    <string name="dnd_access">Allow Do Not Disturb access (optional)</string>
+</resources>
