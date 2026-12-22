@@ -17,9 +17,23 @@ abstract class VolumeTileBase(
 
     protected abstract fun onTap()
 
+    // Keeps the tile current while Quick Settings stays open, e.g. under the system volume panel.
+    private val watcher = VolumeWatcher(this) { refresh() }
+
     override fun onStartListening() {
         super.onStartListening()
+        watcher.start()
         refresh()
+    }
+
+    override fun onStopListening() {
+        watcher.stop()
+        super.onStopListening()
+    }
+
+    override fun onDestroy() {
+        watcher.stop()
+        super.onDestroy()
     }
 
     override fun onClick() {

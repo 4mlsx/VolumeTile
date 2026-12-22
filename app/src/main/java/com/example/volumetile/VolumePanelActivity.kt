@@ -1,13 +1,9 @@
 package com.example.volumetile
 
 import android.app.Activity
-import android.database.ContentObserver
 import android.media.AudioManager
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
-import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.LinearLayout
@@ -17,7 +13,7 @@ import android.widget.Toast
 
 /**
  * Bottom panel with one slider per audio stream. Opened from the Quick Settings tile.
- * Tap outside the card (or press Back) to close it.
+ * Tap outside the card (or press Back) to close it; it also closes when you leave it.
  */
 class VolumePanelActivity : Activity() {
 
@@ -34,11 +30,7 @@ class VolumePanelActivity : Activity() {
     private var lastWarning = 0L
 
     // Keeps the sliders in sync if the volume changes elsewhere (system panel, another app).
-    private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
-        override fun onChange(selfChange: Boolean) {
-            syncRows()
-        }
-    }
+    private val watcher = VolumeWatcher(this) { syncRows() }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -72,7 +64,11 @@ class VolumePanelActivity : Activity() {
 
                 override fun onStartTrackingTouch(seekBar: SeekBar?) {}
 
-                override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+                // Show what Android actually applied. It can refuse a level, e.g. when the
+                // headphone warning is cancelled or Do Not Disturb is muting the stream.
+                override fun onStopTrackingTouch(seekBar: SeekBar?) {
+                    row.seek.progress = audio.getStreamVolume(row.stream)
+                }
             })
 
             rows.add(row)
@@ -83,13 +79,15 @@ class VolumePanelActivity : Activity() {
 
     override fun onStart() {
         super.onStart()
-        contentResolver.registerContentObserver(Settings.System.CONTENT_URI, true, observer)
+        watcher.start()
         syncRows()
     }
 
     override fun onStop() {
-        contentResolver.unregisterContentObserver(observer)
+        watcher.stop()
         super.onStop()
+        // Do not leave the popup waiting behind Home, Recents or the lock screen.
+        if (!isChangingConfigurations) finish()
     }
 
     private fun setVolume(row: Row, index: Int) {

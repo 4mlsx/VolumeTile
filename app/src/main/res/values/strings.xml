@@ -10,7 +10,7 @@
     <string name="stream_alarm">Alarm</string>
     <string name="stream_call">Call</string>
     <string name="system_panel">Open system volume panel</string>
-    <string name="dnd_needed">Android needs Do Not Disturb access to leave silent mode. Allow it from the Volume Tile app.</string>
+    <string name="dnd_needed">Allow Do Not Disturb access in the Volume Tile app to change this.</string>
     <string name="dnd_unavailable">Could not open the Do Not Disturb access screen.</string>
     <string name="main_intro">Adds two Quick Settings tiles for phones with broken volume buttons. Volume slider opens a panel with a slider for every sound type. System volume opens the built-in Android volume panel.</string>
     <string name="main_steps">1. Swipe down to open Quick Settings.\n2. Tap the edit (pencil) icon.\n3. Drag the Volume slider and System volume tiles into your active tiles.\n4. Tap a tile any time to change the volume.</string>

@@ -2,9 +2,9 @@
 
 Two Quick Settings tiles for phones whose hardware volume buttons are broken:
 
-- **Volume sliders** opens a panel with a slider for Media, Ring, Notifications, Alarm and Call
-  (it stays open until you tap outside it).
-- **System volume** closes the shade and shows the built-in Android volume panel,
+- **Volume slider** opens a panel with a slider for Media, Ring, Notifications, Alarm and Call
+  (it stays open until you tap outside it, press Back or leave it).
+- **System volume** shows the built-in Android volume panel without closing Quick Settings,
   like pressing a volume key (Android hides it again after a few seconds).
 
 Made for the Oppo A96 (Android 13, ColorOS 13). Works on Android 10 and newer.
@@ -20,7 +20,7 @@ Made for the Oppo A96 (Android 13, ColorOS 13). Works on Android 10 and newer.
 
 1. Install `app-debug.apk` (allow "install unknown apps" for your browser or file manager).
 2. Open the **Volume Tile** app once.
-3. Open Quick Settings, tap the edit (pencil) icon, and drag **Volume sliders** and/or
+3. Open Quick Settings, tap the edit (pencil) icon, and drag **Volume slider** and/or
    **System volume** into your active tiles.
 
 ## Notes
