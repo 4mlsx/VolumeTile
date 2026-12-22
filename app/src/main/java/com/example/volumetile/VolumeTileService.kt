@@ -6,6 +6,7 @@ class VolumeTileService : VolumeTileBase(
     iconRes = R.drawable.ic_tune,
     mutedIconRes = R.drawable.ic_tune,
     showSubtitle = false,
+    alwaysGrey = true,
 ) {
     override fun onTap() = startActivityAndCollapseCompat(VolumePanelActivity::class.java)
 }

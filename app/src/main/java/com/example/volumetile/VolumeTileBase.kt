@@ -13,6 +13,7 @@ abstract class VolumeTileBase(
     private val iconRes: Int,
     private val mutedIconRes: Int,
     private val showSubtitle: Boolean = true,
+    private val alwaysGrey: Boolean = false,
 ) : TileService() {
 
     protected abstract fun onTap()
@@ -56,7 +57,7 @@ abstract class VolumeTileBase(
 
             tile.label = getString(labelRes)
             tile.subtitle = if (showSubtitle) "$percent%" else null
-            tile.state = if (current > 0) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
+            tile.state = if (!alwaysGrey && current > 0) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
             tile.icon = Icon.createWithResource(this, if (current > 0) iconRes else mutedIconRes)
             tile.updateTile()
         } catch (e: Exception) {
